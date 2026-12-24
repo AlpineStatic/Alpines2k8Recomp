@@ -1,0 +1,34 @@
+# Game files (never commit copyrighted disc dumps or recompiled output)
+input/*
+!input/.gitkeep
+generated/
+build/
+installer/bin/
+installer/obj/
+sdk/
+
+# Runtime saves, logs, and shader cache
+run/user/
+run/logs/
+run/*.log
+run/*.txt.bak
+
+# Local mods
+mods/*
+!mods/.gitkeep
+
+# Binary and disc artifacts
+*.xex
+*.iso
+*.iff
+*.cdf
+*.exe
+*.dll
+*.pdb
+*.lib
+*.obj
+*.ROS
+*.FXG
+*.STG
+*.USR
+*.map

@@ -1,0 +1,139 @@
+# ============================================================================
+#  All-Pro Football 2K8 (Xbox 360, USA): manual declarations for the codegen
+#
+#  Included from apf2k8_manifest.toml via includes = ["overrides.toml"].
+#  Included files use the flat schema (sections at the root).
+#
+#  Every address belongs to default.xex 0.0.0.2 (title 54540807, media 7744078F)
+#  as pinned in disc-manifest.json.
+# ============================================================================
+
+# Jump tables that ReXGlue 0.13.1 reads short.
+#
+# The compiler placed these tables directly after their bctr with no bounds check next to it.
+# codegen's bounds scan walks back from the bctr and takes the first cmpwi/cmplwi on the index
+# register as the bound. Here that compare is an equality test (cmpwi r7,7 / beq, which skips one
+# value) or a null test (cmplwi r11,0 / beq), so it read 1 to 18 entries of tables that hold up to
+# 80. Indexes past the short count hit the switch's default, __builtin_trap(), and the code those
+# entries lead to was never translated. The first one stopped the game 0.4 s after launch in
+# sub_84B26030, a loop over indexes 0 to 9 that reads a 10-entry table with the bound taken from
+# "cmpwi r7,7".
+#
+# The labels are the table words read from the loaded image, up to the first word that is an
+# instruction rather than an address inside the function.
+
+[[switch_tables]]   # sub_8467D9E0: 6 entries
+address = 0x8467DA2C
+register = 11
+labels = [0x8467DA48, 0x8467DA54, 0x8467DA54, 0x8467DA48, 0x8467DA54, 0x8467DA54]
+
+[[switch_tables]]   # sub_84689480: 19 entries
+address = 0x84689544
+register = 26
+labels = [0x84689658, 0x84689680, 0x846896D8, 0x84689720, 0x84689768, 0x84689790, 0x846897B4, 0x846897F4, 0x8468987C, 0x84689904, 0x84689A84, 0x846897D8, 0x8468983C, 0x846898C4, 0x84689928, 0x84689944, 0x846899D0, 0x84689A5C, 0x84689A64]
+
+[[switch_tables]]   # sub_8469DC90: 19 entries
+address = 0x8469DE0C
+register = 11
+labels = [0x8469E40C, 0x8469DEEC, 0x8469DEEC, 0x8469DE8C, 0x8469DE5C, 0x8469DEEC, 0x8469DEA4, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEEC, 0x8469DEC0, 0x8469DEEC, 0x8469DEEC]
+
+[[switch_tables]]   # sub_846A3730: 4 entries
+address = 0x846A37B4
+register = 4
+labels = [0x846A37C8, 0x846A37C8, 0x846A3804, 0x846A3804]
+
+[[switch_tables]]   # sub_846A9E30: 15 entries
+address = 0x846A9F90
+register = 11
+labels = [0x846A9FD0, 0x846AAAF0, 0x846AA060, 0x846AA23C, 0x846AA2E8, 0x846AA464, 0x846AA48C, 0x846AA50C, 0x846AA63C, 0x846AA708, 0x846AA7E4, 0x846AA838, 0x846AA8D8, 0x846AA7E4, 0x846AAA54]
+
+[[switch_tables]]   # sub_846E3F60: 4 entries
+address = 0x846E41E0
+register = 11
+labels = [0x846E41F4, 0x846E4240, 0x846E4454, 0x846E4524]
+
+[[switch_tables]]   # sub_846F9090: 12 entries
+address = 0x846F91C8
+register = 11
+labels = [0x846F9268, 0x846F91FC, 0x846F9210, 0x846F9228, 0x846F9238, 0x846F924C, 0x846F9228, 0x846F933C, 0x846F92F4, 0x846F930C, 0x846F9324, 0x846F9260]
+
+[[switch_tables]]   # sub_84904640: 6 entries
+address = 0x849048F8
+register = 11
+labels = [0x8490492C, 0x84904914, 0x84904914, 0x8490492C, 0x8490492C, 0x84904914]
+
+[[switch_tables]]   # sub_84912BC8: 5 entries
+address = 0x8491306C
+register = 24
+labels = [0x8491360C, 0x84913084, 0x84913098, 0x849130AC, 0x849130BC]
+
+[[switch_tables]]   # sub_8497D510: 8 entries
+address = 0x8497D55C
+register = 11
+labels = [0x8497D64C, 0x8497D64C, 0x8497D64C, 0x8497D604, 0x8497D590, 0x8497D580, 0x8497D580, 0x8497D580]
+
+[[switch_tables]]   # sub_849E6BD8: 17 entries
+address = 0x849E6C18
+register = 11
+labels = [0x849E6C60, 0x849E6C94, 0x849E6CE0, 0x849E6D14, 0x849E6D48, 0x849E6D7C, 0x849E6D7C, 0x849E6DB0, 0x849E6DE4, 0x849E6E18, 0x849E6E4C, 0x849E6E4C, 0x849E6E80, 0x849E6E80, 0x849E6E80, 0x849E6EB4, 0x849E6EE8]
+
+[[switch_tables]]   # sub_84A11300: 4 entries
+address = 0x84A113B4
+register = 11
+labels = [0x84A115DC, 0x84A113C8, 0x84A115D4, 0x84A113D0]
+
+[[switch_tables]]   # sub_84A19E78: 4 entries
+address = 0x84A19EB4
+register = 11
+labels = [0x84A19EC8, 0x84A19EC8, 0x84A19EC8, 0x84A19ED0]
+
+[[switch_tables]]   # sub_84A68B60: 6 entries
+address = 0x84A68BB0
+register = 11
+labels = [0x84A68BCC, 0x84A68BCC, 0x84A68C1C, 0x84A68C1C, 0x84A68C34, 0x84A68C60]
+
+[[switch_tables]]   # sub_84A882C8: 29 entries
+address = 0x84A8840C
+register = 11
+labels = [0x84A888C0, 0x84A88820, 0x84A887D8, 0x84A88484, 0x84A88490, 0x84A887DC, 0x84A88514, 0x84A88518, 0x84A88518, 0x84A88520, 0x84A888C0, 0x84A884D0, 0x84A88504, 0x84A884C8, 0x84A884C0, 0x84A888C0, 0x84A888C0, 0x84A8850C, 0x84A88504, 0x84A887DC, 0x84A888C0, 0x84A885C8, 0x84A888C0, 0x84A888C0, 0x84A88528, 0x84A88330, 0x84A8865C, 0x84A88804, 0x84A887E4]
+
+[[switch_tables]]   # sub_84AA5988: 4 entries
+address = 0x84AA5A0C
+register = 4
+labels = [0x84AA5A20, 0x84AA5A2C, 0x84AA5A54, 0x84AA5A68]
+
+[[switch_tables]]   # sub_84B10028: 13 entries
+address = 0x84B100A8
+register = 11
+labels = [0x84B100E0, 0x84B100E0, 0x84B100E0, 0x84B100E0, 0x84B100E0, 0x84B100F0, 0x84B100E0, 0x84B100E0, 0x84B100E0, 0x84B10100, 0x84B10110, 0x84B100E0, 0x84B100E0]
+
+[[switch_tables]]   # sub_84B10230: 13 entries
+address = 0x84B102B8
+register = 11
+labels = [0x84B102F0, 0x84B102F0, 0x84B102F0, 0x84B102F0, 0x84B102F0, 0x84B10304, 0x84B102F0, 0x84B102F0, 0x84B102F0, 0x84B10318, 0x84B1032C, 0x84B102F0, 0x84B102F0]
+
+[[switch_tables]]   # sub_84B1A528: 5 entries
+address = 0x84B1AA58
+register = 11
+labels = [0x84B1AA70, 0x84B1AA7C, 0x84B1AA7C, 0x84B1AA70, 0x84B1AA84]
+
+[[switch_tables]]   # sub_84B21F88: 6 entries
+address = 0x84B21FC4
+register = 3
+labels = [0x84B22048, 0x84B21FE0, 0x84B21FF8, 0x84B22004, 0x84B21FEC, 0x84B22010]
+
+[[switch_tables]]   # sub_84B26030: 10 entries
+address = 0x84B2605C
+register = 7
+labels = [0x84B26088, 0x84B26088, 0x84B26090, 0x84B26098, 0x84B26088, 0x84B26088, 0x84B26090, 0x84B26098, 0x84B260A0, 0x84B260A0]
+
+[[switch_tables]]   # sub_84B293F0: 10 entries
+address = 0x84B294F8
+register = 4
+labels = [0x84B29524, 0x84B29524, 0x84B2952C, 0x84B29534, 0x84B29524, 0x84B29524, 0x84B2952C, 0x84B29534, 0x84B2953C, 0x84B2953C]
+
+[[switch_tables]]   # sub_84B7F078: 80 entries
+address = 0x84B7F0FC
+register = 11
+labels = [0x84B7F240, 0x84B7F2B4, 0x84B7F328, 0x84B7F3A8, 0x84B7F45C, 0x84B7F524, 0x84B7F5D8, 0x84B7F68C, 0x84B7F740, 0x84B7F7F4, 0x84B7F8A4, 0x84B7F96C, 0x84B7FA1C, 0x84B7FACC, 0x84B7FBE4, 0x84B7FC74, 0x84B7FD04, 0x84B7FD94, 0x84B7FE24, 0x84B7FEB4, 0x84B7FF9C, 0x84B80224, 0x84B802F4, 0x84B80304, 0x84B80388, 0x84B8040C, 0x84B80490, 0x84B80504, 0x84B80578, 0x84B82C48, 0x84B82C48, 0x84B82C48, 0x84B805EC, 0x84B80684, 0x84B80700, 0x84B807C8, 0x84B8084C, 0x84B808C8, 0x84B80950, 0x84B809D8, 0x84B80A44, 0x84B80A90, 0x84B80BA0, 0x84B80CC8, 0x84B80E34, 0x84B80FC0, 0x84B8102C, 0x84B81098, 0x84B81138, 0x84B811E4, 0x84B81318, 0x84B8140C, 0x84B8150C, 0x84B815F0, 0x84B8168C, 0x84B81768, 0x84B817FC, 0x84B81898, 0x84B81AB0, 0x84B81B7C, 0x84B81BF4, 0x84B81D20, 0x84B81D94, 0x84B81E08, 0x84B81E60, 0x84B81F40, 0x84B82128, 0x84B822F0, 0x84B823AC, 0x84B824EC, 0x84B82588, 0x84B82624, 0x84B819E4, 0x84B82690, 0x84B8270C, 0x84B82844, 0x84B82974, 0x84B829F4, 0x84B82A90, 0x84B82B4C]
+

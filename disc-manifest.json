@@ -1,0 +1,13 @@
+{
+  "title": "All-Pro Football 2K8",
+  "title_id": "54540807",
+  "version": "0.0.0.2",
+  "discs": {
+    "1": {
+      "media_id": "7744078F",
+      "executables": {
+        "default.xex": "981a57143b0a665b2220f72366e1368c5374b91c77a22d93945439d51a2cd28f"
+      }
+    }
+  }
+}

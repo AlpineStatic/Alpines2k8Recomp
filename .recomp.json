@@ -1,0 +1,45 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "All-Pro Football 2K8",
+  "wikidata": "Q2837379",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "revision": "0.0.0.2",
+    "serial": "54540807",
+    "sha1": "b03f8b477aa1af88d386d79f83c28277a47588a0"
+  },
+  "project": "Alpines2k8Recomp",
+  "status": "playable",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": "ReXGlue",
+  "approach": "Static recompilation of the Xbox 360 executable via ReXGlue 0.13.1; requires your own disc dump.",
+  "maintainers": [
+    {
+      "name": "AlpineStatic",
+      "link": "https://github.com/AlpineStatic"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "in": "repo",
+      "format": "recomplauncher"
+    },
+    {
+      "path": "recomplauncher.json",
+      "in": "release",
+      "format": "recomplauncher"
+    }
+  ],
+  "tags": [
+    "sports",
+    "football",
+    "xbox360",
+    "rexglue"
+  ],
+  "notes": "Native Windows build with D3D12 rendering, native XInput plus SDL3 controller support, loose-file mod loader, display fixes, and optional experimental gameplay enhancements."
+}

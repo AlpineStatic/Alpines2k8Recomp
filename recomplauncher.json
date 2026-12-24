@@ -1,0 +1,186 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Alpines2k8Recomp",
+  "repo": "AlpineStatic/Alpines2k8Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "All-Pro Football 2K8 (Xbox 360, USA)",
+      "help": "Pick your USA Xbox 360 disc image (.iso) or extracted disc folder containing default.xex and 0A, 0B, 1A, 1B.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ],
+      "extract": "xdvdfs",
+      "check": {
+        "ids": [
+          "54540807"
+        ],
+        "file": "default.xex",
+        "xdvdfs": "default.xex"
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "apf2k8.exe",
+      "build/apf2k8.exe"
+    ],
+    "args": [
+      "--app.root={data}",
+      "--title.game_root={input:game}",
+      "--runtime.title_memory_mb=0"
+    ],
+    "env": {
+      "APF_MODS": "{data}/mods",
+      "APF_MODS_LOG": "{data}/mods.log"
+    }
+  },
+  "folders": {
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{data}/mods"
+      }
+    ]
+  },
+  "saves": [
+    "{data}/user/B13EBABEBABEBABE/54540807"
+  ],
+  "settings": [
+    {
+      "id": "display_mode",
+      "label": "Display mode",
+      "help": "Start fullscreen or in a 1280x720 window.",
+      "in": "args",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Fullscreen",
+          "args": [
+            "--ui.fullscreen=true"
+          ]
+        },
+        {
+          "label": "Windowed",
+          "args": [
+            "--ui.fullscreen=false"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resolution_scale",
+      "label": "Internal resolution scale",
+      "help": "1x matches the original 720p render size. 2x renders internally at 1440p and scales down cleanly.",
+      "in": "args",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "1x (720p)",
+          "args": [
+            "--gpu.resolution_scale_x=1",
+            "--gpu.resolution_scale_y=1"
+          ]
+        },
+        {
+          "label": "2x (1440p)",
+          "args": [
+            "--gpu.resolution_scale_x=2",
+            "--gpu.resolution_scale_y=2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anisotropic",
+      "label": "Texture filtering",
+      "help": "Higher filtering sharpens field turf and lines at shallow camera angles.",
+      "in": "args",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "16x anisotropic",
+          "args": [
+            "--gpu.anisotropic_override=5"
+          ]
+        },
+        {
+          "label": "Game default",
+          "args": [
+            "--gpu.anisotropic_override=0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controller_driver",
+      "label": "Controller backend",
+      "help": "XInput + SDL3 reads Xbox controllers natively via XInput and PlayStation, Switch, or other pads via SDL3.",
+      "in": "args",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "XInput + SDL3 (recommended)",
+          "args": [
+            "--hid.drivers=xinput,sdl3"
+          ]
+        },
+        {
+          "label": "SDL3 only",
+          "args": [
+            "--hid.drivers=sdl3"
+          ]
+        },
+        {
+          "label": "XInput only",
+          "args": [
+            "--hid.drivers=xinput"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keyboard_mode",
+      "label": "Keyboard fallback",
+      "help": "Keep enabled if you also want keyboard input alongside or instead of a controller.",
+      "in": "args",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Enabled",
+          "args": [
+            "--hid.mnk_mode=true"
+          ]
+        },
+        {
+          "label": "Disabled",
+          "args": [
+            "--hid.mnk_mode=false"
+          ]
+        }
+      ]
+    }
+  ],
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "d3d12": "12"
+      }
+    }
+  }
+}

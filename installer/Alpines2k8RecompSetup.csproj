@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Alpines2k8RecompSetup</AssemblyName>
+    <RootNamespace>Alpine.RecompSetup</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Company>Alpine</Company>
+    <Product>Alpines2k8Recomp Installer</Product>
+    <Copyright>Copyright (c) 2026 AlpineStatic</Copyright>
+    <Version>0.5.0</Version>
+    <FileVersion>0.5.0.0</FileVersion>
+    <AssemblyVersion>0.5.0.0</AssemblyVersion>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AlpineModInstaller.ico</ApplicationIcon>
+    <AssemblyTitle>Alpines2k8Recomp Installer</AssemblyTitle>
+    <Description>Alpines2k8Recomp Installer</Description>
+    <PayloadArchive Condition="'$(PayloadArchive)' == ''">..\..\Alpines2k8Recomp-Windows.zip</PayloadArchive>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.IO.Compression"/>
+    <Reference Include="System.IO.Compression.FileSystem"/>
+    <Reference Include="System.Xml.Linq"/>
+    <Compile Include="XdvdfsReader.cs"/>
+    <Compile Include="Engine.cs"/>
+    <Compile Include="Program.cs"/>
+    <EmbeddedResource Include="$(PayloadArchive)" LogicalName="Alpine.Payload"/>
+    <EmbeddedResource Include="Assets\ForestBackground.png" LogicalName="Alpine.ForestBackground"/>
+    <EmbeddedResource Include="Assets\AlpineModInstaller.ico" LogicalName="Alpine.Icon"/>
+  </ItemGroup>
+</Project>

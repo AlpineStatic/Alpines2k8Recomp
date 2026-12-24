@@ -1,0 +1,11 @@
+template_dir = "templates"
+
+[project]
+name = "apf2k8"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+includes = ["overrides.toml"]
